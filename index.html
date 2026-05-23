@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gatra Mediatama | UI/UX Designer & System Information Portfolio</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1d4ed8;
+            --primary-light: #eff6ff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --bg-main: #f8fafc;
+            --bg-card: #ffffff;
+            --border: #e2e8f0;
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Plus Jakarta Sans', sans-serif; scroll-behavior: smooth; }
+        body { background-color: var(--bg-main); color: var(--text-main); line-height: 1.6; }
+
+        header {
+            position: fixed; top: 0; left: 0; width: 100%;
+            background: rgba(255,255,255,0.85);
+            backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border); z-index: 1000; transition: var(--transition);
+        }
+        .nav-container { max-width: 1200px; margin: 0 auto; padding: 1.25rem 2rem; display: flex; justify-content: space-between; align-items: center; }
+        .logo { font-size: 1.25rem; font-weight: 800; color: var(--text-main); text-transform: uppercase; letter-spacing: 1px; }
+        .logo span { color: var(--primary); }
+        .nav-links { display: flex; gap: 2rem; list-style: none; }
+        .nav-links a { text-decoration: none; color: var(--text-muted); font-weight: 500; font-size: 0.95rem; transition: var(--transition); }
+        .nav-links a:hover, .nav-links a.active { color: var(--primary); }
+        .menu-toggle { display: none; font-size: 1.5rem; cursor: pointer; }
+
+        section { padding: 8rem 2rem 5rem 2rem; max-width: 1200px; margin: 0 auto; }
+
+        .section-title { text-align: center; margin-bottom: 4rem; }
+        .section-title h2 { font-size: 2.25rem; font-weight: 700; position: relative; display: inline-block; margin-bottom: 0.5rem; }
+        .section-title h2::after { content: ''; position: absolute; bottom: -8px; left: 50%; transform: translateX(-50%); width: 50px; height: 4px; background: var(--primary); border-radius: 2px; }
+        .section-title p { color: var(--text-muted); font-size: 1rem; margin-top: 1rem; }
+
+        /* HERO */
+        #home { display: flex; align-items: center; min-height: 100vh; padding-top: 5rem; }
+        .hero-grid { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 4rem; align-items: center; width: 100%; }
+        .hero-text h1 { font-size: 3.5rem; font-weight: 800; line-height: 1.2; margin-bottom: 1rem; }
+        .hero-text h1 span { color: var(--primary); }
+        .hero-text h3 { font-size: 1.5rem; color: var(--text-muted); font-weight: 500; margin-bottom: 1.5rem; }
+        .hero-text p { font-size: 1.1rem; color: var(--text-muted); margin-bottom: 2.5rem; max-width: 600px; }
+        .btn-group { display: flex; gap: 1rem; }
+        .btn { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.75rem 1.75rem; border-radius: 8px; font-weight: 600; text-decoration: none; transition: var(--transition); font-size: 0.95rem; }
+        .btn-primary { background: var(--primary); color: white; box-shadow: 0 4px 14px rgba(37,99,235,0.2); }
+        .btn-primary:hover { background: var(--primary-dark); transform: translateY(-2px); }
+        .btn-secondary { background: transparent; color: var(--text-main); border: 1px solid var(--border); }
+        .btn-secondary:hover { background: #f1f5f9; border-color: var(--text-muted); }
+
+        .hero-visual { display: flex; justify-content: center; align-items: center; }
+
+        /* AVATAR */
+        .avatar-wrapper {
+            position: relative; width: 380px; height: 420px;
+            display: flex; align-items: center; justify-content: center;
+        }
+        .avatar-blob {
+            position: absolute; width: 320px; height: 320px;
+            top: 50%; left: 50%; transform: translate(-50%, -45%);
+            background: linear-gradient(135deg, var(--primary) 0%, #3b82f6 100%);
+            border-radius: 60% 40% 55% 45% / 45% 55% 40% 60%;
+            animation: morph 8s ease-in-out infinite alternate;
+            box-shadow: 0 20px 50px rgba(37, 99, 235, 0.35); z-index: 0;
+        }
+        @keyframes morph {
+            0%  { border-radius: 60% 40% 55% 45% / 45% 55% 40% 60%; }
+            100% { border-radius: 40% 60% 45% 55% / 55% 45% 60% 40%; }
+        }
+        .avatar-photo {
+            position: relative; z-index: 1; width: 300px; height: 400px;
+            object-fit: cover; object-position: center top; border-radius: 0; display: block;
+            filter: drop-shadow(0 12px 30px rgba(0,0,0,0.2));
+        }
+        .avatar-fallback {
+            position: relative; z-index: 1; display: flex; flex-direction: column;
+            align-items: center; justify-content: center; gap: 0.5rem;
+            color: rgba(255,255,255,0.9); font-size: 0.8rem; font-weight: 600; letter-spacing: 0.5px;
+        }
+        .avatar-fallback i { font-size: 5rem; color: white; }
+
+        /* TIMELINE */
+        .cv-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; }
+        .cv-column h3 { font-size: 1.5rem; margin-bottom: 2rem; display: flex; align-items: center; gap: 0.75rem; }
+        .cv-column h3 i { color: var(--primary); }
+        .timeline-wrapper { border-left: 2px solid var(--border); padding-left: 1.5rem; }
+        .timeline-item { position: relative; margin-bottom: 2.5rem; }
+        .timeline-item::before { content: ''; position: absolute; left: calc(-1.5rem - 7px); top: 6px; width: 12px; height: 12px; border-radius: 50%; background: white; border: 2px solid var(--primary); transition: var(--transition); }
+        .timeline-item:hover::before { background: var(--primary); transform: scale(1.2); }
+        .timeline-date { font-size: 0.85rem; font-weight: 600; color: var(--primary); background: var(--primary-light); padding: 0.25rem 0.75rem; border-radius: 20px; display: inline-block; margin-bottom: 0.5rem; }
+        .timeline-title { font-size: 1.1rem; font-weight: 700; margin-bottom: 0.25rem; }
+        .timeline-subtitle { font-size: 0.9rem; color: var(--text-muted); font-weight: 500; margin-bottom: 0.5rem; }
+        .timeline-desc { font-size: 0.875rem; color: var(--text-muted); }
+
+        /* PROJECTS */
+        .project-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; }
+        .project-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; transition: var(--transition); display: flex; flex-direction: column; }
+        .project-card:hover { transform: translateY(-6px); box-shadow: 0 12px 24px rgba(0,0,0,0.06); border-color: #cbd5e1; }
+
+        /* Project image area */
+        .project-img-area {
+            height: 180px;
+            background: linear-gradient(135deg, #f1f5f9 0%, #e2e8f0 100%);
+            display: flex; align-items: center; justify-content: center;
+            font-size: 2.75rem; color: var(--text-muted);
+            border-bottom: 1px solid var(--border);
+            position: relative; overflow: hidden;
+        }
+        .project-img-area img {
+            width: 100%; height: 100%; object-fit: cover;
+            position: absolute; top: 0; left: 0;
+            display: block;
+        }
+        .project-img-area img[src=""] {
+            display: none;
+        }
+
+        .project-content { padding: 1.5rem; flex-grow: 1; display: flex; flex-direction: column; }
+        .project-tag { font-size: 0.72rem; font-weight: 700; text-transform: uppercase; color: var(--primary); letter-spacing: 0.5px; margin-bottom: 0.4rem; }
+        .project-card h4 { font-size: 1.1rem; font-weight: 700; margin-bottom: 0.6rem; }
+        .project-card p { font-size: 0.875rem; color: var(--text-muted); margin-bottom: 1rem; flex-grow: 1; }
+        .project-tech { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 1rem; }
+        .tech-badge { font-size: 0.75rem; background: #f1f5f9; color: #475569; padding: 0.2rem 0.55rem; border-radius: 5px; font-weight: 500; }
+
+        /* Button group for project cards */
+        .project-btn-group { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: auto; }
+
+        .btn-figma { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.55rem 1.1rem; border-radius: 8px; font-weight: 600; font-size: 0.85rem; text-decoration: none; background: #1e1e1e; color: white; border: 1px solid #333; transition: var(--transition); width: fit-content; }
+        .btn-figma:hover { background: #F24E1E; border-color: #F24E1E; transform: translateY(-2px); box-shadow: 0 4px 12px rgba(242,78,30,0.3); }
+        .btn-figma .figma-icon { font-size: 0.95rem; color: #F24E1E; transition: var(--transition); }
+        .btn-figma:hover .figma-icon { color: white; }
+
+        /* Prototype button — biru */
+        .btn-prototype { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.55rem 1.1rem; border-radius: 8px; font-weight: 600; font-size: 0.85rem; text-decoration: none; background: var(--primary); color: white; border: 1px solid var(--primary); transition: var(--transition); width: fit-content; }
+        .btn-prototype:hover { background: var(--primary-dark); border-color: var(--primary-dark); transform: translateY(-2px); box-shadow: 0 4px 12px rgba(37,99,235,0.3); }
+
+        /* View project button — outline */
+        .btn-view-project { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.55rem 1.1rem; border-radius: 8px; font-weight: 600; font-size: 0.85rem; text-decoration: none; background: transparent; color: var(--text-main); border: 1px solid var(--border); transition: var(--transition); width: fit-content; }
+        .btn-view-project:hover { background: #f1f5f9; border-color: var(--text-muted); transform: translateY(-2px); }
+
+        .btn-figma-disabled { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.55rem 1.1rem; border-radius: 8px; font-weight: 600; font-size: 0.85rem; background: #f8fafc; color: var(--text-muted); border: 1px solid var(--border); width: fit-content; cursor: default; }
+
+        /* SKILLS */
+        .skills-container { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; background: var(--bg-card); padding: 3rem; border-radius: 16px; border: 1px solid var(--border); }
+        .skill-group h3 { font-size: 1.1rem; margin-bottom: 1.25rem; font-weight: 700; }
+        .skills-list { display: flex; flex-wrap: wrap; gap: 0.65rem; }
+        .skill-item { background: var(--bg-main); border: 1px solid var(--border); padding: 0.5rem 1rem; border-radius: 8px; font-weight: 500; font-size: 0.9rem; display: flex; align-items: center; gap: 0.4rem; transition: var(--transition); }
+        .skill-item:hover { border-color: var(--primary); color: var(--primary); background: var(--primary-light); }
+
+        /* CONTACT */
+        .contact-info-full { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.25rem; max-width: 780px; margin: 0 auto; }
+        .contact-card { display: flex; align-items: center; gap: 1rem; background: var(--bg-card); padding: 1.25rem 1.5rem; border-radius: 12px; border: 1px solid var(--border); transition: var(--transition); min-width: 0; }
+        .contact-card:hover { border-color: var(--primary); box-shadow: 0 4px 16px rgba(37,99,235,0.08); transform: translateY(-3px); }
+        .contact-icon { flex-shrink: 0; width: 46px; height: 46px; border-radius: 10px; background: var(--primary-light); display: flex; align-items: center; justify-content: center; font-size: 1.25rem; color: var(--primary); }
+        .contact-text { min-width: 0; }
+        .contact-text h5 { font-size: 0.72rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.6px; margin-bottom: 0.2rem; font-weight: 600; }
+        .contact-text p { font-size: 0.9rem; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .contact-text a { color: var(--text-main); text-decoration: none; transition: var(--transition); }
+        .contact-text a:hover { color: var(--primary); }
+        .contact-card.full-width { grid-column: 1 / -1; }
+
+        footer { background: #0f172a; color: #94a3b8; padding: 3rem 2rem; text-align: center; border-top: 1px solid #1e293b; }
+        footer p { font-size: 0.9rem; }
+
+        @media (max-width: 968px) {
+            .hero-grid { grid-template-columns: 1fr; gap: 2rem; text-align: center; }
+            .hero-text p { margin: 0 auto 2.5rem auto; }
+            .btn-group { justify-content: center; }
+            .hero-visual { order: -1; }
+            .cv-grid, .skills-container { grid-template-columns: 1fr; gap: 2.5rem; }
+            .skills-container { padding: 2rem; }
+            .contact-info-full { grid-template-columns: 1fr; }
+            .contact-card.full-width { grid-column: auto; }
+        }
+
+        @media (max-width: 768px) {
+            .menu-toggle { display: block; }
+            .nav-links { position: absolute; top: 100%; left: 0; width: 100%; background: white; flex-direction: column; padding: 2rem; gap: 1.5rem; border-bottom: 1px solid var(--border); box-shadow: 0 10px 15px -3px rgba(0,0,0,0.05); display: none; }
+            .nav-links.active { display: flex; }
+            .hero-text h1 { font-size: 2.5rem; }
+            .contact-info-full { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+<header id="header">
+    <nav class="nav-container">
+        <div class="logo">PORTOFOLIO<span>GATRA</span></div>
+        <div class="menu-toggle" id="mobile-menu"><i class="fa-solid fa-bars"></i></div>
+        <ul class="nav-links">
+            <li><a href="#home" class="active">Beranda</a></li>
+            <li><a href="#about">Tentang</a></li>
+            <li><a href="#experience">Riwayat</a></li>
+            <li><a href="#projects">Proyek</a></li>
+            <li><a href="#skills">Keahlian</a></li>
+            <li><a href="#contact">Kontak</a></li>
+        </ul>
+    </nav>
+</header>
+
+<!-- HERO -->
+<section id="home">
+    <div class="hero-grid">
+        <div class="hero-text">
+            <h3>Halo, Saya</h3>
+            <h1>Gatra Mediatama, <span>S.Kom</span></h1>
+            <h3>UI/UX Designer & System Information Specialist</h3>
+            <p>Lulusan Sistem Informasi dengan spesialisasi UI/UX design. Saya berfokus merancang pengalaman digital yang intuitif, berorientasi pengguna, dan estetis, didukung pemahaman dasar pemrograman & jaringan.</p>
+            <div class="btn-group">
+                <a href="#projects" class="btn btn-primary">Lihat Proyek <i class="fa-solid fa-arrow-right"></i></a>
+                <a href="#contact" class="btn btn-secondary">Hubungi Saya</a>
+            </div>
+        </div>
+        <div class="hero-visual">
+            <div class="avatar-wrapper">
+                <div class="avatar-blob"></div>
+                <img
+                    src="Gatra Mediatama_Foto Wisuda.png"
+                    alt="Foto Gatra Mediatama"
+                    class="avatar-photo"
+                    onerror="this.style.display='none'; document.querySelector('.avatar-fallback').style.display='flex';"
+                >
+                <div class="avatar-fallback" style="display:none;">
+                    <i class="fa-solid fa-user"></i>
+                    <span>FOTO TIDAK DITEMUKAN</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- TENTANG -->
+<section id="about" style="background-color: var(--bg-card); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); max-width: 100%;">
+    <div style="max-width: 1200px; margin: 0 auto; padding: 2rem;">
+        <div class="section-title">
+            <h2>Profil Profesional</h2>
+            <p>Sekilas tentang latar belakang dan visi kerja saya</p>
+        </div>
+        <div style="max-width: 800px; margin: 0 auto; text-align: center; font-size: 1.05rem; color: var(--text-main); line-height: 1.9;">
+            <p>Saya memiliki ketertarikan mendalam dalam merancang pengalaman pengguna yang intuitif, berorientasi pada kebutuhan pengguna nyata, serta mampu memberikan solusi fungsional terhadap permasalahan digital. Terbiasa mengadopsi alur <strong>Design Thinking</strong> secara komprehensif mulai dari <em>user research, wireframing, prototyping</em>, hingga <em>usability testing</em>. Di samping keahlian desain, latar belakang pendidikan membekali saya kepribadian yang teliti, adaptif, serta pemahaman logis pemrograman yang krusial dalam menjembatani kebutuhan desain dengan kapabilitas tim teknis.</p>
+        </div>
+    </div>
+</section>
+
+<!-- RIWAYAT -->
+<section id="experience">
+    <div class="section-title">
+        <h2>Pendidikan & Pengalaman</h2>
+        <p>Perjalanan akademis dan portofolio profesional saya</p>
+    </div>
+    <div class="cv-grid">
+        <div class="cv-column">
+            <h3><i class="fa-solid fa-graduation-cap"></i> Pendidikan</h3>
+            <div class="timeline-wrapper">
+                <div class="timeline-item">
+                    <span class="timeline-date">2022 - 2026</span>
+                    <h4 class="timeline-title">Universitas Teknologi Digital Indonesia</h4>
+                    <div class="timeline-subtitle">Sarjana Komputer (S.Kom), Sistem Informasi — IPK: 3,83</div>
+                    <div class="timeline-desc">Memahami UI/UX Design, dasar Full Stack Development, serta dasar jaringan komputer, dan berpengalaman mengintegrasikan desain antarmuka dengan implementasi teknologi menggunakan HTML, CSS, JavaScript, PHP, MySQL, Python, dan Java.</div>
+                </div>
+                <div class="timeline-item">
+                    <span class="timeline-date">2018 - 2021</span>
+                    <h4 class="timeline-title">SMK Muhammadiyah Bobotsari</h4>
+                    <div class="timeline-subtitle">Teknik Komputer dan Jaringan (TKJ)</div>
+                    <div class="timeline-desc">Membangun fondasi kuat dalam instalasi, konfigurasi, dan perawatan infrastruktur jaringan komputer serta logika pemrograman dasar melalui berbagai proyek praktikum terapan.</div>
+                </div>
+            </div>
+        </div>
+        <div class="cv-column">
+            <h3><i class="fa-solid fa-briefcase"></i> Pengalaman & Studi</h3>
+            <div class="timeline-wrapper">
+                <div class="timeline-item">
+                    <span class="timeline-date">Maret 2025 - Juli 2025</span>
+                    <h4 class="timeline-title">UI/UX Designer (Magang)</h4>
+                    <div class="timeline-subtitle">Seven Inc — Aplikasi Pantau Sekitar</div>
+                    <div class="timeline-desc">Mendesain platform berbagi info (cegatan, jual beli, loker) berbasis user-centered design. Mengembangkan user flow dan rancangan end-to-end multi-role (User, Admin, Super Admin).</div>
+                </div>
+                <div class="timeline-item">
+                    <span class="timeline-date">September 2024 - Desember 2024</span>
+                    <h4 class="timeline-title">Studi Independen UI/UX Design</h4>
+                    <div class="timeline-subtitle">Skilvul #Tech4Impact — Aplikasi FitBite</div>
+                    <div class="timeline-desc">Merancang aplikasi manajemen diet sehat mandiri. Menyusun arsitektur informasi, alur pencatatan diet, pelacakan progres, dan visualisasi menu rekomendasi makanan.</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- PROYEK -->
+<section id="projects">
+    <div class="section-title">
+        <h2>Proyek Unggulan</h2>
+        <p>Implementasi studi kasus UI/UX dan pemrograman yang telah saya kerjakan</p>
+    </div>
+    <div class="project-grid">
+
+        <!-- Card 1: Pantau Sekitar -->
+        <div class="project-card">
+            <div class="project-img-area">
+                <img src="pantausekitar.png" alt="Preview Pantau Sekitar">
+                <i class="fa-solid fa-mobile-screen-button"></i>
+            </div>
+            <div class="project-content">
+                <span class="project-tag">UI/UX Design Case Study</span>
+                <h4>Aplikasi Pantau Sekitar (Seven Inc)</h4>
+                <p>Platform sosial berbasis wilayah untuk berbagi info cegatan lalu lintas, jual beli lokal, hingga lowongan kerja. Dirancang komprehensif dari sisi User hingga dashboard Admin.</p>
+                <div class="project-tech">
+                    <span class="tech-badge">Figma</span>
+                    <span class="tech-badge">User Research</span>
+                    <span class="tech-badge">Prototyping</span>
+                    <span class="tech-badge">Usability Testing</span>
+                </div>
+                <div class="project-btn-group">
+                <a href="https://www.figma.com/design/ehxlumK7aSjdnWT53BHRHs/Project-magang?node-id=0-1" target="_blank" class="btn-view-project">
+                <i class="fa-solid fa-arrow-up-right-from-square"></i> Lihat Proyek
+                </a>
+                <a href="https://www.figma.com/proto/ehxlumK7aSjdnWT53BHRHs/Project-magang?page-id=0%3A1&node-id=1-14399&p=f&viewport=-492%2C-6%2C0.18&t=7fwTkoEqtQVxjehm-1&scaling=scale-down&content-scaling=fixed&starting-point-node-id=1%3A2374" target="_blank" class="btn-figma">
+                <i class="fa-brands fa-figma figma-icon"></i> Prototype
+                </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Card 2: FitBite -->
+        <div class="project-card">
+            <div class="project-img-area">
+                <img src="fitbite.png" alt="Preview FitBite">
+                <i class="fa-solid fa-heart-pulse"></i>
+            </div>
+            <div class="project-content">
+                <span class="project-tag">UI/UX Design Case Study</span>
+                <h4>FitBite App (Skilvul)</h4>
+                <p>Solusi aplikasi pemantau makanan sehat dan program diet teratur. Mengutamakan kenyamanan input data harian serta grafik perkembangan kebugaran pengguna secara intuitif.</p>
+                <div class="project-tech">
+                    <span class="tech-badge">Figma</span>
+                    <span class="tech-badge">Wireframing</span>
+                    <span class="tech-badge">Design System</span>
+                    <span class="tech-badge">Diet Planner</span>
+                </div>
+                <div class="project-btn-group">
+                    <a href="https://www.figma.com/design/vQ3XYfXO6AfZQtWXIBHZvO/Final-Project-Fitbite---Kelompok-21?node-id=325-1922" target="_blank" class="btn-view-project">
+        <i class="fa-solid fa-arrow-up-right-from-square"></i> Lihat Proyek
+    </a>
+    <a href="https://www.figma.com/proto/vQ3XYfXO6AfZQtWXIBHZvO/Final-Project-Fitbite---Kelompok-21?node-id=325-1959&p=f&viewport=437%2C352%2C0.09&t=Ul9udEHqJZK5ejRz-1&scaling=scale-down&content-scaling=fixed&starting-point-node-id=325%3A2263&show-proto-sidebar=1&page-id=325%3A1922" target="_blank" class="btn-figma">
+                        <i class="fa-brands fa-figma figma-icon"></i> Prototype
+    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Card 3: Sistem CRUD -->
+        <div class="project-card">
+            <div class="project-img-area">
+                <img src="" alt="Preview Sistem CRUD" style="display:none;">
+                <i class="fa-solid fa-database"></i>
+            </div>
+            <div class="project-content">
+                <span class="project-tag">Web Development</span>
+                <h4>Sistem Manajemen CRUD Data</h4>
+                <p>Aplikasi back-end fungsional untuk manajemen database yang rapi, efisien, dan aman. Mengimplementasikan logika aplikasi web yang kokoh.</p>
+                <div class="project-tech">
+                    <span class="tech-badge">PHP</span>
+                    <span class="tech-badge">MySQL</span>
+                    <span class="tech-badge">Bootstrap</span>
+                    <span class="tech-badge">Backend Basics</span>
+                </div>
+                <div class="project-btn-group">
+                    <div class="btn-figma-disabled"><i class="fa-solid fa-code"></i> Proyek Web (Non-Design)</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Card 4: Aplikasi Siap Haji (BARU) -->
+        <div class="project-card">
+            <div class="project-img-area">
+                <img src="siaphaji.png" alt="Preview Aplikasi Siap Haji">
+                <i class="fa-solid fa-mosque"></i>
+            </div>
+            <div class="project-content">
+                <span class="project-tag">UI/UX Design Case Study</span>
+                <h4>Aplikasi Siap Haji</h4>
+                <p>Siap Haji adalah aplikasi tabungan haji dan umroh dengan fitur paket ibadah cash yang saya desain dari sisi UI/UX untuk mempermudah pengguna dalam merencanakan dan mengelola kebutuhan ibadah secara praktis dan nyaman.</p>
+                <div class="project-tech">
+                    <span class="tech-badge">Figma</span>
+                    <span class="tech-badge">User Research</span>
+                    <span class="tech-badge">Wireframing</span>
+                    <span class="tech-badge">Prototyping</span>
+                </div>
+                <div class="project-btn-group">
+                <a href="https://www.figma.com/design/ehxlumK7aSjdnWT53BHRHs/Project-magang?node-id=1-16918" target="_blank" class="btn-view-project">
+                <i class="fa-solid fa-arrow-up-right-from-square"></i> Lihat Proyek
+                </a>
+                <a href="https://www.figma.com/proto/ehxlumK7aSjdnWT53BHRHs/Project-magang?node-id=1-20793&p=f&viewport=228%2C25%2C0.05&t=REFUIXg9n5bMBDoU-1&scaling=scale-down&content-scaling=fixed&starting-point-node-id=1%3A21073&page-id=1%3A16918" target="_blank" class="btn-figma">
+                <i class="fa-brands fa-figma figma-icon"></i> Prototype
+                </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Card 5: Landing Page Go Drive Now (BARU) -->
+        <div class="project-card">
+            <div class="project-img-area">
+                <img src="godrivenow.png" alt="Preview Go Drive Now">
+                <i class="fa-solid fa-car"></i>
+            </div>
+            <div class="project-content">
+                <span class="project-tag">UI/UX Design — Landing Page</span>
+                <h4>Landing Page Go Drive Now</h4>
+                <p>Desain landing page modern untuk layanan rental & drive on-demand. Menampilkan hero section yang kuat, alur pemesanan yang simpel, dan CTA yang mendorong konversi tinggi.</p>
+                <div class="project-tech">
+                    <span class="tech-badge">Figma</span>
+                    <span class="tech-badge">Landing Page</span>
+                    <span class="tech-badge">UI Design</span>
+                    <span class="tech-badge">Responsive</span>
+                </div>
+                <div class="project-btn-group">
+                    <a href="https://www.figma.com/design/5N33TxLwKDMOXYU9THjuty/Landing-Page-Sewa-Mobil?node-id=1-216&t=yKvmkCbIRX7ZdHX7-1" target="_blank" class="btn-view-project">
+        <i class="fa-solid fa-arrow-up-right-from-square"></i> Lihat Proyek
+    </a>
+                    <a href="https://www.figma.com/proto/5N33TxLwKDMOXYU9THjuty/Landing-Page-Sewa-Mobil?page-id=0%3A1&node-id=1-216&viewport=15%2C124%2C0.12&t=UTK31QdxgSPMggou-1&scaling=min-zoom&content-scaling=fixed" target="_blank" class="btn-figma">
+                        <i class="fa-brands fa-figma figma-icon"></i> Prototype
+                    </a>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- KEAHLIAN -->
+<section id="skills">
+    <div class="section-title">
+        <h2>Keahlian & Kompetensi</h2>
+        <p>Kombinasi kemampuan teknis, manajerial, alat kerja, serta bahasa</p>
+    </div>
+    <div class="skills-container">
+        <div class="skill-group">
+            <h3>Hard Skills & Tools</h3>
+            <div class="skills-list">
+                <div class="skill-item"><i class="fa-brands fa-figma" style="color:#F24E1E"></i> UI/UX Design</div>
+                <div class="skill-item"><i class="fa-brands fa-html5" style="color:#E34F26"></i> HTML5</div>
+                <div class="skill-item"><i class="fa-brands fa-css3-alt" style="color:#1572B6"></i> CSS3</div>
+                <div class="skill-item"><i class="fa-brands fa-js" style="color:#F7DF1E"></i> JavaScript</div>
+                <div class="skill-item"><i class="fa-brands fa-php" style="color:#777BB4"></i> PHP</div>
+                <div class="skill-item"><i class="fa-solid fa-server"></i> MySQL</div>
+                <div class="skill-item"><i class="fa-brands fa-python" style="color:#3776AB"></i> Python</div>
+                <div class="skill-item"><i class="fa-brands fa-java" style="color:#007396"></i> Java</div>
+                <div class="skill-item"><i class="fa-solid fa-network-wired"></i> Jaringan Komputer</div>
+            </div>
+        </div>
+        <div class="skill-group">
+            <h3>Soft Skills</h3>
+            <div class="skills-list" style="margin-bottom:1.5rem">
+                <div class="skill-item"><i class="fa-solid fa-comments"></i> Komunikasi Efektif</div>
+                <div class="skill-item"><i class="fa-solid fa-users"></i> Kerjasama Tim</div>
+                <div class="skill-item"><i class="fa-solid fa-clock"></i> Manajemen Waktu</div>
+                <div class="skill-item"><i class="fa-solid fa-lightbulb"></i> Pemecahan Masalah</div>
+                <div class="skill-item"><i class="fa-solid fa-wand-magic-sparkles"></i> Kreativitas</div>
+            </div>
+            <h3>Sertifikasi</h3>
+            <div class="skills-list">
+                <div class="skill-item" style="border-left:4px solid #ea580c">
+                    <i class="fa-solid fa-certificate" style="color:#ea580c"></i> Skilvul #Tech4Impact: Studi Independen UI/UX Design (Batch 7)
+                </div>
+                <div class="skill-item" style="border-left:4px solid #0c52ea">
+                    <i class="fa-solid fa-certificate" style="color:#0c52ea"></i> Magang UI/UX Designer - Seven Inc (Maret - Juli 2025)
+
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- KONTAK -->
+<section id="contact">
+    <div class="section-title">
+        <h2>Mari Terhubung</h2>
+        <p>Punya proyek, peluang kerja, atau sekadar ingin berdiskusi? Silakan hubungi saya</p>
+    </div>
+    <div class="contact-info-full">
+        <div class="contact-card full-width">
+            <div class="contact-icon"><i class="fa-solid fa-envelope"></i></div>
+            <div class="contact-text">
+                <h5>Email Resmi</h5>
+                <p><a href="mailto:gatramediatama1987@gmail.com">gatramediatama1987@gmail.com</a></p>
+            </div>
+        </div>
+        <div class="contact-card">
+            <div class="contact-icon"><i class="fa-brands fa-whatsapp"></i></div>
+            <div class="contact-text">
+                <h5>WhatsApp</h5>
+                <p><a href="https://wa.me/6285748556675" target="_blank">085748556675</a></p>
+            </div>
+        </div>
+        <div class="contact-card">
+            <div class="contact-icon"><i class="fa-solid fa-location-dot"></i></div>
+            <div class="contact-text">
+                <h5>Lokasi</h5>
+                <p>Purbalingga, Jawa Tengah</p>
+            </div>
+        </div>
+        <div class="contact-card full-width">
+            <div class="contact-icon" style="background:#e8f0fe; color:#0a66c2"><i class="fa-brands fa-linkedin"></i></div>
+            <div class="contact-text">
+                <h5>LinkedIn</h5>
+                <p><a href="https://www.linkedin.com/in/gatramediatama" target="_blank">linkedin.com/in/gatramediatama</a></p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<footer>
+    <p>&copy;2026 Gatra Mediatama, S.Kom. All Rights Reserved.
+</p>
+</footer>
+
+<script>
+    /* ── Navigation ── */
+    const mobileMenu = document.getElementById('mobile-menu');
+    const navLinksList = document.querySelector('.nav-links');
+    const header = document.getElementById('header');
+    const navLinks = document.querySelectorAll('.nav-links a');
+    const sections = document.querySelectorAll('section');
+
+    mobileMenu.addEventListener('click', () => {
+        navLinksList.classList.toggle('active');
+        const icon = mobileMenu.querySelector('i');
+        icon.className = navLinksList.classList.contains('active') ? 'fa-solid fa-xmark' : 'fa-solid fa-bars';
+    });
+
+    navLinks.forEach(link => {
+        link.addEventListener('click', () => {
+            navLinksList.classList.remove('active');
+            mobileMenu.querySelector('i').className = 'fa-solid fa-bars';
+        });
+    });
+
+    window.addEventListener('scroll', () => {
+        header.style.boxShadow = window.scrollY > 50 ? '0 4px 20px -5px rgba(0,0,0,0.05)' : 'none';
+        let current = '';
+        sections.forEach(s => { if (window.scrollY >= s.offsetTop - 200) current = s.getAttribute('id'); });
+        navLinks.forEach(link => {
+            link.classList.remove('active');
+            if (link.getAttribute('href').slice(1) === current) link.classList.add('active');
+        });
+    });
+
+
+</script>
+</body>
+</html>
